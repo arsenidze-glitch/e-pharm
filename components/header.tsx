@@ -39,7 +39,7 @@ function Logo() {
   return (
     <Link href="/" className="logo">
       <img src="/mark.svg" alt="" />
-      e-pharm<span>.com.ua</span>
+      fitox<span>.com.ua</span>
     </Link>
   );
 }
@@ -354,7 +354,7 @@ export function Footer() {
           </div>
         ))}
         <p className="col-span-full">
-          © e-pharm.com.ua · Демонстраційна вітрина. Зображення та
+          © fitox.com.ua · Демонстраційна вітрина. Зображення та
           характеристики ілюстративні. Самолікування може бути шкідливим для
           вашого здоров’я.
         </p>
