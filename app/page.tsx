@@ -26,57 +26,76 @@ export default function Home() {
     { s } = useShop();
   return (
     <>
-      <div className={"hero slide" + slide}>
-        {slide === 0 ? (
-          <img className="scene" src="/hero.webp" alt="" fetchPriority="high" />
-        ) : (
-          <img
-            className="object"
-            alt=""
-            src={slide === 1 ? "/3.webp" : "/5.webp"}
-          />
-        )}
-        <div className="copy">
-          <h1>
-            {promos[slide]}
-            <br />
-            зі знижкою <span>до {[30, 10, 15][slide]}%</span>
-          </h1>
-          <p>
-            {
-              [
-                "Турбота про здоров’я всієї родини",
-                "Щоденний догляд від улюблених брендів",
-                "Для контролю здоров’я вдома",
-              ][slide]
-            }
-          </p>
-          <Link href={"/promo/" + slide} className="btn pink">
-            До пропозицій <ArrowRight size={19} />
-          </Link>
-        </div>
-        <button
-          className="circle prev"
-          aria-label="Попередня акція"
-          onClick={() => set((slide + 2) % 3)}
-        >
-          <ChevronLeft />
-        </button>
-        <button
-          className="circle next"
-          aria-label="Наступна акція"
-          onClick={() => set((slide + 1) % 3)}
-        >
-          <ChevronRight />
-        </button>
-        <div className="dots">
-          {promos.map((t, i) => (
-            <button
-              key={i}
-              aria-label={t}
-              aria-current={slide === i}
-              onClick={() => set(i)}
+      <div className="showcase">
+        <div className={"hero slide" + slide}>
+          {slide === 0 ? (
+            <img
+              className="scene"
+              src="/fitox.webp"
+              alt=""
+              fetchPriority="high"
             />
+          ) : (
+            <img
+              className="object"
+              alt=""
+              src={slide === 1 ? "/3.webp" : "/5.webp"}
+            />
+          )}
+          <div className="copy">
+            <h1>
+              {promos[slide]}
+              <br />
+              зі знижкою <span>до {[30, 10, 15][slide]}%</span>
+            </h1>
+            <p>
+              {
+                [
+                  "Турбота про здоров’я всієї родини",
+                  "Щоденний догляд від улюблених брендів",
+                  "Для контролю здоров’я вдома",
+                ][slide]
+              }
+            </p>
+            <Link href={"/promo/" + slide} className="btn pink">
+              До пропозицій <ArrowRight size={19} />
+            </Link>
+          </div>
+          <button
+            className="circle prev"
+            aria-label="Попередня акція"
+            onClick={() => set((slide + 2) % 3)}
+          >
+            <ChevronLeft />
+          </button>
+          <button
+            className="circle next"
+            aria-label="Наступна акція"
+            onClick={() => set((slide + 1) % 3)}
+          >
+            <ChevronRight />
+          </button>
+          <div className="dots">
+            {promos.map((t, i) => (
+              <button
+                key={i}
+                aria-label={t}
+                aria-current={slide === i}
+                onClick={() => set(i)}
+              />
+            ))}
+          </div>
+        </div>
+        <div className="offers">
+          {[1, 2].map((i) => (
+            <Link key={i} href={"/promo/" + i} className={"slide" + i}>
+              <div>
+                <b>До −{i === 1 ? 10 : 15}%</b>
+                <h2>{promos[i]}</h2>
+                <ArrowRight />
+              </div>
+              <img src={i === 1 ? "/11.webp" : "/5.webp"} alt="" />
+            </Link>
           ))}
         </div>
       </div>
@@ -93,14 +112,6 @@ export default function Home() {
         </div>
       </section>
       <Shelf title="Новинки" items={ids.slice(16).reverse()} url="/new" />
-      <div className="grid md:grid-cols-2 gap-4">
-        {[1, 2].map((i) => (
-          <Link key={i} href={"/promo/" + i} className={"banner slide" + i}>
-            <img loading="lazy" src={i === 1 ? "/11.webp" : "/5.webp"} alt="" />
-            <h2>{promos[i]}</h2>До −{i === 1 ? 10 : 15}% <ArrowRight />
-          </Link>
-        ))}
-      </div>
       <Shelf
         title="Акційні товари"
         items={ids.filter((i) => products[i].off)}
@@ -154,7 +165,7 @@ export default function Home() {
         <h2>Відгуки покупців</h2>
         <Link href="/reviews">{info.reviews[1]}</Link>
       </section>
-      <h2>Інтернет-аптека e-pharm.com.ua</h2>
+      <h2>Інтернет-аптека fitox.com.ua</h2>
       <p>
         У каталозі зібрано товари для домашньої аптечки, вітаміни, засоби
         гігієни та догляду. Виберіть категорію або знайдіть товар за назвою,
