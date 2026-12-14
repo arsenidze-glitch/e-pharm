@@ -19,6 +19,7 @@ import {
   info,
   promos,
 } from "@/lib/data";
+import { CategoryMenu } from "@/components/header";
 import { Shelf } from "@/components/cards";
 import { useShop } from "@/components/store";
 export default function Home() {
@@ -27,11 +28,12 @@ export default function Home() {
   return (
     <>
       <div className="showcase">
+        <CategoryMenu />
         <div className={"hero slide" + slide}>
           {slide === 0 ? (
             <img
               className="scene"
-              src="/fitox.webp"
+              src="/apteo.webp"
               alt=""
               fetchPriority="high"
             />
@@ -86,20 +88,34 @@ export default function Home() {
             ))}
           </div>
         </div>
-        <div className="offers">
-          {[1, 2].map((i) => (
-            <Link key={i} href={"/promo/" + i} className={"slide" + i}>
-              <div>
-                <b>До −{i === 1 ? 10 : 15}%</b>
-                <h2>{promos[i]}</h2>
-                <ArrowRight />
-              </div>
-              <img src={i === 1 ? "/11.webp" : "/5.webp"} alt="" />
-            </Link>
-          ))}
-        </div>
+      </div>
+      <div className="benefits">
+        <span className="row">
+          <Truck />
+          Доставка по Україні
+        </span>
+        <span className="row">
+          <ShieldCheck />
+          Оплата при отриманні
+        </span>
+        <span className="row">
+          <Headphones />
+          Підтримка щодня
+        </span>
       </div>
       <Shelf title="Хіти продажів" items={ids.slice(0, 15)} url="/hits" />
+      <div className="offers">
+        {[1, 2].map((i) => (
+          <Link key={i} href={"/promo/" + i} className={"slide" + i}>
+            <div>
+              <b>До −{i === 1 ? 10 : 15}%</b>
+              <h2>{promos[i]}</h2>
+              <ArrowRight />
+            </div>
+            <img src={i === 1 ? "/11.webp" : "/5.webp"} alt="" />
+          </Link>
+        ))}
+      </div>
       <section>
         <h2>Популярні категорії</h2>
         <div className="tiles">
@@ -147,25 +163,11 @@ export default function Home() {
           ))}
         </div>
       </section>
-      <div className="box flex flex-wrap justify-around gap-4">
-        <span className="row">
-          <Truck />
-          Доставка по Україні
-        </span>
-        <span className="row">
-          <ShieldCheck />
-          Оплата при отриманні
-        </span>
-        <span className="row">
-          <Headphones />
-          Підтримка щодня
-        </span>
-      </div>
       <section>
         <h2>Відгуки покупців</h2>
         <Link href="/reviews">{info.reviews[1]}</Link>
       </section>
-      <h2>Інтернет-аптека fitox.com.ua</h2>
+      <h2>Інтернет-аптека apteo.com.ua</h2>
       <p>
         У каталозі зібрано товари для домашньої аптечки, вітаміни, засоби
         гігієни та догляду. Виберіть категорію або знайдіть товар за назвою,
