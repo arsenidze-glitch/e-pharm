@@ -39,8 +39,36 @@ function Logo() {
   return (
     <Link href="/" className="logo">
       <img src="/mark.svg" alt="" />
-      fitox<span>.com.ua</span>
+      apteo<span>.com.ua</span>
     </Link>
+  );
+}
+export function CategoryMenu() {
+  return (
+    <nav className="categories" aria-label="Категорії товарів">
+      <div className="wrap">
+        <Link href="/promos">
+          <BadgePercent />
+          Акції
+          <ChevronRight />
+        </Link>
+        {cats.map((c, i) => {
+          const Icon = icons[i];
+          return (
+            <Link key={c} href={"/category/" + i}>
+              <Icon />
+              {c}
+              <ChevronRight />
+            </Link>
+          );
+        })}
+        <Link href="/brands">
+          <LayoutGrid />
+          Бренди
+          <ChevronRight />
+        </Link>
+      </div>
+    </nav>
   );
 }
 export function Header() {
@@ -288,24 +316,7 @@ export function Header() {
           )}
         </div>
       </header>
-      <nav className="categories">
-        <div className="wrap">
-          <Link href="/promos">
-            <BadgePercent />
-            Акції
-          </Link>
-          {cats.map((c, i) => {
-            const Icon = icons[i];
-            return (
-              <Link key={c} href={"/category/" + i}>
-                <Icon />
-                {c}
-              </Link>
-            );
-          })}
-          <Link href="/brands">Бренди</Link>
-        </div>
-      </nav>
+      {path !== "/" && <CategoryMenu />}
       <nav className="mobile">
         <Link href="/">
           <House />
@@ -354,9 +365,8 @@ export function Footer() {
           </div>
         ))}
         <p className="col-span-full">
-          © fitox.com.ua · Демонстраційна вітрина. Зображення та
-          характеристики ілюстративні. Самолікування може бути шкідливим для
-          вашого здоров’я.
+          © apteo.com.ua · Демонстраційна вітрина. Зображення та характеристики
+          ілюстративні. Самолікування може бути шкідливим для вашого здоров’я.
         </p>
       </div>
     </footer>

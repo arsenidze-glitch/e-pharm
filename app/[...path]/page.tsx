@@ -40,7 +40,7 @@ function label([key, id, sub, ...rest]: string[]) {
   }
 }
 export async function generateMetadata({ params }: Props) {
-  return { title: `${label((await params).path) || "404"} — fitox.com.ua` };
+  return { title: `${label((await params).path) || "404"} — apteo.com.ua` };
 }
 export default async function Page({ params }: Props) {
   const path = (await params).path;

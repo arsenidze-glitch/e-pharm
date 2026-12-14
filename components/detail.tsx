@@ -46,8 +46,8 @@ export function Detail({ id, quick = false }: { id: number; quick?: boolean }) {
   );
   return (
     <>
-      <div className="detail">
-        <div>
+      <div className={quick ? "detail" : "detail product-layout"}>
+        <div className={quick ? "" : "product-photo box"}>
           <button
             className="w-full"
             aria-label="Збільшити"
@@ -68,87 +68,121 @@ export function Detail({ id, quick = false }: { id: number; quick?: boolean }) {
             ))}
           </div>
         </div>
-        <div className="stack box summary">
-          <h1>
-            {`${p.brand} ${p.name}, ${p.size}`}
-          </h1>
-          <div className="row">
-            <Rating id={id} /> Код: {100100 + id}
-            <Actions id={id} />
+        <div className={quick ? "stack box summary" : "product-panels"}>
+          <div className="stack product-info">
+            <h1>
+              {`${p.brand} ${p.name.replace(/-(?=\d)/g, "‑")}, ${p.size}`}
+            </h1>
+            <div className="row">
+              <Rating id={id} /> Код: {100100 + id}
+              <Actions id={id} />
+            </div>
+            <dl className="facts">
+              <div>
+                <dt>Бренд</dt>
+                <dd>
+                  <Link
+                    className="link"
+                    onClick={() => open("")}
+                    href={"/brand/" + brands.indexOf(p.brand)}
+                  >
+                    {p.brand}
+                  </Link>
+                </dd>
+              </div>
+              {!quick && (
+                <>
+                  <div>
+                    <dt>Категорія</dt>
+                    <dd>
+                      <Link className="link" href={"/category/" + p.cat}>
+                        {cats[p.cat]}
+                      </Link>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Упаковка</dt>
+                    <dd>{p.size}</dd>
+                  </div>
+                </>
+              )}
+            </dl>
+            <small>
+              Демо. Упаковку згенеровано, написи на ній можуть бути неточними.
+            </small>
+            {!quick && (
+              <a className="link" href="#desc">
+                Усі характеристики ↓
+              </a>
+            )}
           </div>
-          <Link
-            className="link"
-            onClick={() => open("")}
-            href={"/brand/" + brands.indexOf(p.brand)}
-          >
-            {p.brand}
-          </Link>
-          <b>{p.stock}</b>
-          <small>Демо. Упаковку згенеровано, написи на ній можуть бути неточними.</small>
-          <div>
-            {[1, 2].map((n) => (
-              <button
-                key={n}
-                className="chip"
-                aria-pressed={pack === n}
-                onClick={() => choose(n)}
+          <div className={quick ? "stack" : "stack box summary purchase"}>
+            <b className={id === 28 ? "" : "available"}>{p.stock}</b>
+            <div>
+              {[1, 2].map((n) => (
+                <button
+                  key={n}
+                  className="chip"
+                  aria-pressed={pack === n}
+                  onClick={() => choose(n)}
+                >
+                  {n} × {p.size}
+                </button>
+              ))}
+            </div>
+            <strong className="text-2xl">{money(p.price * pack)}</strong>
+            {!!p.off && (
+              <p>
+                <del>{money(p.old * pack)}</del> · Економія{" "}
+                {money((p.old - p.price) * pack)}
+              </p>
+            )}
+            <div className="row flex-wrap">
+              {id === 28 ? (
+                <Buy id={id} />
+              ) : (
+                <>
+                  <button
+                    className="btn pink"
+                    onClick={() => {
+                      qty(id, (s.cart[id] || 0) + pack);
+                      open("cart");
+                    }}
+                  >
+                    У кошик · {pack} шт.
+                  </button>
+                  <button
+                    className="link"
+                    onClick={() => {
+                      qty(id, (s.cart[id] || 0) + pack);
+                      open("");
+                      router.push("/cart");
+                    }}
+                  >
+                    Купити зараз
+                  </button>
+                </>
+              )}
+            </div>
+            {quick ? (
+              <Link
+                className="link"
+                href={"/product/" + id}
+                onClick={() => open("")}
               >
-                {n} × {p.size}
-              </button>
-            ))}
-          </div>
-          <strong className="text-2xl">{money(p.price * pack)}</strong>
-          {!!p.off && (
-            <p>
-              <del>{money(p.old * pack)}</del> · Економія{" "}
-              {money((p.old - p.price) * pack)}
-            </p>
-          )}
-          <div className="row flex-wrap">
-            {id === 28 ? (
-              <Buy id={id} />
+                Перейти до товару
+              </Link>
             ) : (
               <>
-                <button
-                  className="btn pink"
-                  onClick={() => {
-                    qty(id, (s.cart[id] || 0) + pack);
-                    open("cart");
-                  }}
-                >
-                  У кошик · {pack} шт.
-                </button>
-                <button
-                  className="link"
-                  onClick={() => {
-                    qty(id, (s.cart[id] || 0) + pack);
-                    open("");
-                    router.push("/cart");
-                  }}
-                >
-                  Купити зараз
-                </button>
+                <Link href="/delivery">
+                  Доставка 1–3 дні · Оплата при отриманні
+                </Link>
+                <Link className="link" href="/returns">
+                  Гарантія та повернення
+                </Link>
               </>
             )}
           </div>
-          {quick ? (
-            <Link
-              className="link"
-              href={"/product/" + id}
-              onClick={() => open("")}
-            >
-              Перейти до товару
-            </Link>
-          ) : (
-            <>
-              <Link href="/delivery">
-                Доставка 1–3 дні · Оплата при отриманні
-              </Link>
-              <Link className="link" href="/returns">
-                Гарантія та повернення
-              </Link>
-            </>
-          )}
         </div>
       </div>
       {zoom && <Modal close={() => set(false)}>{gallery}</Modal>}

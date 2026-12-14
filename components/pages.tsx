@@ -182,7 +182,7 @@ export default function Pages({
           )}
           {items.length ? <Listing key={q} items={items} /> : <Empty />}
           <section>
-            <h2>{title} на Fitox</h2>
+            <h2>{title} на Apteo</h2>
             <p>
               Порівнюйте ціни та наявність, зберігайте потрібні позиції в
               обраному. Уточнюйте склад, форму випуску та застереження за
